@@ -39,10 +39,10 @@ def doPerm(arr,out,res,used, level,n):
         if used[i] == 1:
             continue
 
-        out[level] == arr[i]
-        used[i] == 1
+        out[level] = arr[i]
+        used[i] = 1
         doPerm(arr,out,res,used, level+1,n)
-        used[i] == 0
+        used[i] = 0
 
 # Assign all combinations of operators to internal nodes
 def assign_operators(node, operators):
@@ -73,7 +73,7 @@ allarrs=permutation(arr,4)
 final_trees = []
 
 for inputarr in allarrs:
-    base_trees = generate_trees_with_n_leaves(4,arr)
+    base_trees = generate_trees_with_n_leaves(4,inputarr)
     operators = ['+', '-', '*']
 
     # Assign all operator combinations
