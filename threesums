@@ -1,0 +1,17 @@
+class Solution(object):
+
+   def threeSums(self,input):
+      leninput = len(input)
+      res=[]
+
+      for i in range(leninput-1):
+         target = 0 - input[i]
+         found = {}
+         for j in range(i+1,input):
+            if (target - input[j] in found):
+                cur = sorted(input[i],target-input[j],input[j])
+                if cur not in res:
+                   res = res.append(cur)
+            else:
+               found[input[j]] = 1
+      return res

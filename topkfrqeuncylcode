@@ -1,0 +1,30 @@
+class Solution(object):
+    def topKFrequent(self, nums, k):
+        """
+        :type nums: List[int]
+        :type k: int
+        :rtype: List[int]
+        """
+        lennums = len(nums)
+        #c = [0] * lennums
+
+        c = {}
+
+        for i in range(lennums):
+            if nums[i] not in c:
+                c[nums[i]] = 1
+            else:
+                c[nums[i]] = c[nums[i]] + 1
+        #print(c)
+        sortedict = sorted(c.items(), key=lambda kv:(kv[1], kv[0]))
+ 
+
+        #print(sortedict)
+ 
+        lenitems = len(sortedict)
+ 
+
+        res=[]
+        for i in range(lenitems-1, lenitems-k-1, -1):
+              res.append(sortedict[i][0])
+        return res
